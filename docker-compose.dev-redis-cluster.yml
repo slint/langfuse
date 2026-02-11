@@ -17,6 +17,7 @@ services:
 
   minio:
     image: cgr.dev/chainguard/minio
+    user: "65532:65532"
     entrypoint: sh
     # create the 'langfuse' bucket before starting the service
     command: -c 'mkdir -p /data/langfuse && minio server --address ":9000" --console-address ":9001" /data'
